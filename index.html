@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat Caca! ❤️</title>
+    <style>
+        /* 1. BAGIAN TAMPILAN (CSS) */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-color: #ffdee9;
+            background-image: linear-gradient(0deg, #ffdee9 0%, #b5fffc 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; /* Supaya tidak ada scroll */
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        /* Gaya Tombol Utama */
+        .love-btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 2rem;
+            font-family: 'Pacifico', cursive; /* Font unyu */
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Efek saat tombol disentuh */
+        .love-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        /* Animasi denyut jantung pelan */
+        .love-btn {
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Gaya teks/emoji yang muncul (Pop-up) */
+        .floating-text {
+            position: absolute;
+            pointer-events: none; /* Supaya tidak menghalangi klik */
+            font-weight: 600;
+            color: #ff4757;
+            font-size: 1.2rem;
+            animation: floatUp 2s ease-out forwards;
+            white-space: nowrap;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Animasi teks melayang ke atas lalu hilang */
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-100px) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(1);
+            }
+        }
+
+        /* Dekorasi background kecil */
+        .bg-decoration {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: drift 10s infinite linear;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button class="love-btn" onclick="berikanSemangat(event)">
+            Semangat Tukang Tidur!!!!!!
+        </button>
+    </div>
+
+    <script>
+        /* 2. BAGIAN OTAK (JAVASCRIPT) */
+        
+        // Daftar kata-kata penyemangat
+        const ucapan = [
+            "Semangat UTS nya Caca! 📚",
+            "Ayo Caca pasti bisa! 💪",
+            "Caca bantai Kalkulus! ∫dx",
+            "Good luck caca! 🍀",
+        ];
+
+        const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#3742fa'];
+
+        function berikanSemangat(event) {
+            // 1. Buat elemen baru (span)
+            const textElement = document.createElement('span');
+            textElement.classList.add('floating-text');
+
+            // 2. Pilih kata acak dari daftar
+            const randomText = ucapan[Math.floor(Math.random() * ucapan.length)];
+            textElement.innerText = randomText;
+
+            // 3. Atur warna acak biar meriah
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            textElement.style.color = randomColor;
+
+            // 4. Tentukan posisi muncul (di sekitar tombol yang diklik)
+            // Mengambil posisi kursor saat klik
+            const x = event.clientX;
+            const y = event.clientY;
+
+            // Sedikit variasi posisi biar tidak numpuk
+            const randomX = (Math.random() - 0.5) * 50; 
+            
+            textElement.style.left = `${x + randomX}px`;
+            textElement.style.top = `${y}px`;
+
+            // 5. Masukkan ke dalam body website
+            document.body.appendChild(textElement);
+
+            // 6. Hapus elemen setelah animasi selesai (2 detik) supaya website tidak berat
+            setTimeout(() => {
+                textElement.remove();
+            }, 2000);
+
+            // Efek getar sedikit pada tombol (opsional)
+            const btn = document.querySelector('.love-btn');
+            btn.style.transform = "scale(0.9)";
+            setTimeout(() => btn.style.transform = "scale(1)", 100);
+        }
+    </script>
+</body>
+</html>
